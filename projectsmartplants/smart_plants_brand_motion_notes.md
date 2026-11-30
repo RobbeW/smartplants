@@ -72,11 +72,15 @@ De gedeelde motion-laag gebruikt:
 
 Belangrijke patronen:
 
-- `smartplants-soft-rise`: subtiele fade + 12px omhoog voor landingsecties, actieve platformstappen en modals.
+- Launch (`launch.css`, `launch.js`): pot met bodemvochtsensor bouwt zich op (pot, aarde, sensor, kiemplant, mintgroene druppel), alleen de titel, een keer per tabblad.
+- `smartplants-soft-rise`: subtiele fade + 12px omhoog voor grote landingsecties.
+- `smartplants-rise`: fade + 8px omhoog in 260ms voor modals en de stap na de loader.
 - `smartplants-fade-in`: lichte fade voor overlays.
-- Hover op kaarten en meetpanelen: kleine `translateY(-3px)` met zachtere schaduw.
-- Platformstappen: `translateY(-2px)` bij hover/focus, actieve stap blijft paars.
-- `prefers-reduced-motion: reduce` schakelt animatie- en transitieduur praktisch uit.
+- Stapwissel op het platform (`step-motion.js`): korte loader (drie stippen, shimmer, ongeveer 450ms, `aria-busy`, aangekondigde status "Stap n van m klaarzetten: ..."), daarna de reveal. De nieuwste stap wint.
+- Actieve stap: een paarse pil schuift in 260ms naar de nieuwe stap.
+- Hover: `translateY(-1px)`, alleen op klikbare elementen (knoppen, links, stappen). Kaarten en meetpanelen bewegen niet.
+- Focus: `3px` outline in `--brand-dark`; wit op de donkere footer en de paarse CTA-band.
+- `prefers-reduced-motion: reduce`: zelfde timing en volgorde, maar alleen fades; geen hover-lift en geen smooth scroll.
 
 Richtlijn: beweging moet de leerling helpen orienteren tussen stappen. Geen drukke loops, geen decoratieve beweging die met meten of lezen concurreert.
 

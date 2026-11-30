@@ -32,7 +32,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -64,11 +63,9 @@ button:disabled {
 }
 
 .app-header,
-/* Delphi-style landing alignment */
+/* Delphi-style landing alignment (brand-dark and accent come from the main token block) */
 :root {
-  --brand-dark: #3a00b8;
   --brand-softer: #f7f3ff;
-  --accent: #03ddef;
   --line: #e2ddea;
   --bg: #f8f7f3;
   --card-shadow: 0 10px 30px rgba(32, 20, 54, 0.08);
@@ -115,7 +112,6 @@ button:disabled {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -123,7 +119,7 @@ button:disabled {
   min-height: 46px;
   border-radius: 999px;
   padding: 13px 18px;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
   white-space: nowrap;
 }
 
@@ -145,13 +141,13 @@ button:disabled {
 .feature-card,
 .audience-card,
 .privacy-grid .feature-card {
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--card-shadow);
 }
 
 .schematic-frame,
 .cta-band {
-  border-radius: 24px;
+  border-radius: 16px;
 }
 
 .curriculum-section {
@@ -162,7 +158,7 @@ button:disabled {
   margin-top: 34px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 24px;
   background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--card-shadow);
@@ -177,13 +173,13 @@ button:disabled {
 .tree-node {
   display: block;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 18px;
   background: #ffffff;
   color: inherit;
   text-decoration: none;
   box-shadow: 0 10px 28px rgba(82, 0, 255, 0.08);
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .tree-node strong {
@@ -216,8 +212,7 @@ button:disabled {
 .tree-node:focus-visible {
   border-color: var(--brand);
   box-shadow: 0 18px 38px rgba(82, 0, 255, 0.14);
-  outline: none;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .tree-branches {
@@ -241,7 +236,7 @@ button:disabled {
 .tree-branch {
   position: relative;
   border: 1.5px dashed rgba(82, 0, 255, 0.28);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 18px;
   background: linear-gradient(180deg, rgba(247, 243, 255, 0.92), rgba(255, 255, 255, 0.94));
 }
@@ -406,7 +401,6 @@ button:disabled {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -414,7 +408,7 @@ button:disabled {
   min-height: 46px;
   border-radius: 999px;
   padding: 13px 18px;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
   white-space: nowrap;
 }
 
@@ -465,7 +459,7 @@ button:disabled {
   gap: 0.85rem;
   margin: 0.8rem 0 1rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.75rem;
   background: rgba(255, 255, 255, 0.82);
 }
@@ -496,7 +490,7 @@ button:disabled {
   text-align: center;
   text-decoration: none;
   font-weight: 750;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .workflow-step.is-active,
@@ -510,7 +504,7 @@ button:disabled {
   margin-top: 1rem;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -554,6 +548,7 @@ label {
 }
 
 .field-label {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -561,7 +556,7 @@ label {
 }
 
 .jargon-help-button {
-  position: relative;
+  position: static;
   inline-size: 1.35rem;
   block-size: 1.35rem;
   display: inline-grid;
@@ -581,13 +576,13 @@ label {
 .jargon-help-button::after {
   content: attr(data-help-text);
   position: absolute;
-  left: 50%;
+  left: 0;
   bottom: calc(100% + 0.55rem);
   z-index: 40;
   width: min(17rem, 78vw);
-  transform: translateX(-50%);
+  transform: translateY(4px);
   border: 1px solid rgba(82, 0, 255, 0.18);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.7rem 0.75rem;
   background: #160033;
   color: #ffffff;
@@ -598,13 +593,13 @@ label {
   opacity: 0;
   pointer-events: none;
   text-align: left;
-  transition: opacity 140ms ease, transform 140ms ease;
+  transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
 }
 
 .jargon-help-button:hover::after,
 .jargon-help-button:focus-visible::after {
   opacity: 1;
-  transform: translateX(-50%) translateY(-2px);
+  transform: translateY(0);
 }
 
 .wide-field {
@@ -616,7 +611,7 @@ select,
 textarea {
   width: 100%;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.68rem 0.75rem;
   background: #ffffff;
   color: var(--text);
@@ -633,7 +628,7 @@ textarea {
 .ghost-button {
   min-height: 2.5rem;
   padding: 0.62rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -689,7 +684,7 @@ textarea {
 
 .notice {
   border-left: 5px solid var(--warning);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.9rem 1rem;
   background: #fff7db;
   color: #4d3300;
@@ -709,7 +704,7 @@ textarea {
   grid-template-columns: auto 1fr;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.7rem;
   background: #fbfcfe;
   font-weight: 650;
@@ -743,7 +738,6 @@ textarea {
 .steam-code-help-button:focus-visible {
   background: var(--brand, var(--primary, #5200ff));
   color: #ffffff;
-  outline: none;
   transform: translateY(-1px);
 }
 
@@ -754,7 +748,7 @@ textarea {
   gap: 0.9rem;
   overflow: auto;
   border: 1px solid rgba(82, 0, 255, 0.22);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1.45rem;
   box-shadow: 0 24px 70px rgba(22, 0, 51, 0.28);
 }
@@ -791,7 +785,7 @@ textarea {
   min-height: 42px;
   display: inline-flex;
   align-items: center;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.72rem 0.9rem;
   background: #eee7ff;
   color: #2a0068;
@@ -803,7 +797,6 @@ textarea {
 .steam-code-link:focus-visible {
   background: var(--brand, var(--primary, #5200ff));
   color: #ffffff;
-  outline: none;
 }
 
 .code-link-list {
@@ -823,7 +816,7 @@ textarea {
 .serial-profile-field select {
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.68rem 0.75rem;
   background: #ffffff;
   color: var(--text);
@@ -838,7 +831,7 @@ textarea {
   margin: 1rem 0;
   padding: 0.95rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface-strong, #f7f3ff);
 }
 
@@ -883,7 +876,6 @@ textarea {
 .text-link:hover,
 .text-link:focus-visible {
   text-decoration: underline;
-  outline: none;
 }
 
 .calibration-layout,
@@ -899,7 +891,7 @@ textarea {
   gap: 0.5rem;
   align-content: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1rem;
   background: #f7fafc;
 }
@@ -910,7 +902,7 @@ textarea {
   margin-top: 0.85rem;
   border: 1px solid var(--line);
   border-left: 0.35rem solid var(--muted);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.95rem 1rem;
   background: #ffffff;
 }
@@ -919,7 +911,7 @@ textarea {
   margin-top: 0.9rem;
   border: 1px solid rgba(82, 0, 255, 0.15);
   border-left: 0.35rem solid var(--brand, var(--primary, #5200ff));
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.9rem 1rem;
   background: #ffffff;
 }
@@ -994,7 +986,7 @@ textarea {
   gap: 0.15rem;
   align-content: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1rem;
   background: var(--surface-strong);
 }
@@ -1026,7 +1018,7 @@ textarea {
   display: grid;
   gap: 0.35rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.85rem;
   background: #fbfcfe;
 }
@@ -1039,7 +1031,7 @@ textarea {
 .chart-panel {
   min-height: 360px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.75rem;
   background: #ffffff;
 }
@@ -1120,7 +1112,7 @@ textarea {
   align-content: center;
   gap: 0.4rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1rem;
   background: #f8fafc;
   text-align: center;
@@ -1131,7 +1123,7 @@ textarea {
   width: 3rem;
   height: 12rem;
   border: 2px solid #2a0068;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #ffffff;
   overflow: hidden;
 }
@@ -1154,7 +1146,6 @@ textarea {
   width: 100%;
   height: 0%;
   background: linear-gradient(180deg, #9f7aff, #5200ff);
-  transition: height 0.5s ease;
 }
 
 #charge-percent {
@@ -1172,7 +1163,7 @@ textarea {
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 table {
@@ -1220,7 +1211,7 @@ th {
   width: min(680px, 100%);
   max-height: min(86vh, 900px);
   overflow: auto;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1.25rem;
   background: #ffffff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
@@ -1272,7 +1263,7 @@ th {
   top: 0.75rem;
   z-index: 100;
   transform: translateY(-160%);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.65rem 0.85rem;
   background: var(--ink);
   color: #ffffff;
@@ -1324,7 +1315,7 @@ th {
   height: 2.6rem;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--brand);
   color: #ffffff;
   font-weight: 900;
@@ -1372,7 +1363,7 @@ th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.72rem 1rem;
   text-decoration: none;
   font-weight: 900;
@@ -1538,7 +1529,7 @@ th {
 .feature-card,
 .audience-card {
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1.25rem;
   background: #ffffff;
   box-shadow: 0 10px 30px rgba(32, 20, 54, 0.06);
@@ -1550,7 +1541,7 @@ th {
   height: 2.45rem;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--brand-soft);
   color: var(--brand);
   font-weight: 900;
@@ -1585,7 +1576,7 @@ th {
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 12px;
   background: #ffffff;
   box-shadow: var(--soft-shadow);
 }
@@ -1608,7 +1599,7 @@ th {
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 12px;
   background: #ffffff;
   box-shadow: var(--soft-shadow);
 }
@@ -1626,7 +1617,7 @@ th {
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 12px;
   background: #ffffff;
   box-shadow: var(--soft-shadow);
 }
@@ -1678,19 +1669,14 @@ th {
   box-shadow: 0 10px 24px rgba(22, 0, 51, 0.12);
   font-weight: 900;
   cursor: pointer;
-  transition:
-    transform var(--motion-medium, 260ms) var(--ease-out, ease),
-    box-shadow var(--motion-medium, 260ms) var(--ease-out, ease),
-    background var(--motion-fast, 150ms) var(--ease-standard, ease),
-    color var(--motion-fast, 150ms) var(--ease-standard, ease);
+  transition: transform var(--motion-fast, 150ms) var(--ease-standard, ease);
 }
 
 .schema-zoom-button:hover,
 .schema-zoom-button:focus-visible {
   background: var(--brand, #5200ff);
   color: #ffffff;
-  outline: none;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .image-viewer-modal {
@@ -1707,7 +1693,7 @@ th {
   max-height: min(76vh, 780px);
   object-fit: contain;
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 12px;
   background: #f4f6f8;
 }
 
@@ -1720,7 +1706,7 @@ th {
 
 .schema-warning {
   border: 1px solid rgba(208, 0, 111, 0.22);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.95rem 1rem;
   background: #fff1f7;
   color: #5f1640;
@@ -1740,7 +1726,7 @@ th {
   align-items: center;
   justify-content: space-between;
   gap: 1.2rem;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: clamp(1.35rem, 4vw, 2.4rem);
   background: var(--ink);
   color: #ffffff;
@@ -1839,7 +1825,6 @@ th {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -1847,7 +1832,7 @@ th {
   min-height: 46px;
   border-radius: 999px;
   padding: 13px 18px;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
   white-space: nowrap;
 }
 
@@ -1864,13 +1849,13 @@ th {
 .feature-card,
 .audience-card,
 .privacy-grid .feature-card {
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--card-shadow);
 }
 
 .schematic-frame,
 .cta-band {
-  border-radius: 24px;
+  border-radius: 16px;
 }
 
 @media (max-width: 980px) {
@@ -2091,7 +2076,7 @@ th {
   font-weight: 900;
   line-height: 1;
   text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
   white-space: nowrap;
 }
 
@@ -2156,7 +2141,6 @@ th {
 .app-page textarea:focus {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(82, 0, 255, 0.12);
-  outline: none;
 }
 
 @media (max-width: 560px) {
@@ -2207,7 +2191,7 @@ th {
 .app-page .danger-button,
 .app-page .ghost-button {
   min-height: 42px;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.7em 1.1em;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(82, 0, 255, 0.08);
@@ -2296,7 +2280,7 @@ th {
 
 .app-page .diagnostics-panel {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1rem;
   background: var(--surface-strong, #f7f3ff);
 }
@@ -2380,75 +2364,26 @@ th {
   max-width: 76ch;
 }
 
+/* Brand motion contract (brand_motion.md): transform and opacity only, 1px hover lift on
+   interactive elements, one visible focus ring, reduced motion keeps timing with fades only. */
 .landing-page .btn,
 .landing-page .menu-button,
-.landing-page .nav-links a,
-.landing-page .language-toggle button,
-.landing-page .step-card,
-.landing-page .feature-card,
-.landing-page .audience-card,
-.landing-page .photo-card,
+.landing-page .language-toggle a,
 .landing-page .tree-node,
-.landing-page .cta-band,
 .app-page .primary-button,
 .app-page .secondary-button,
 .app-page .success-button,
 .app-page .danger-button,
 .app-page .ghost-button,
-.app-page .workflow-step,
-.app-page .workflow-actions,
-.app-page .workflow-section,
-.app-page .metric,
-.app-page .formula-band div,
-.app-page .chart-panel,
-.app-page .calibration-values,
-.app-page .calibration-quality-panel,
-.app-page .diagnostics-panel,
-.app-page .trial-panel,
-.app-page .table-wrap,
-.app-page .data-table-wrapper,
-.app-page .status-pill {
-  transition:
-    transform var(--motion-medium) var(--ease-out),
-    box-shadow var(--motion-medium) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-standard),
-    background var(--motion-fast) var(--ease-standard),
-    background-color var(--motion-fast) var(--ease-standard),
-    color var(--motion-fast) var(--ease-standard);
-}
-
-.landing-page .photo-card img,
-.landing-page .setup-photo-frame img,
-.landing-page .schematic-frame img {
-  transition: transform var(--motion-slow) var(--ease-out);
-}
-
-.landing-page .step-card:hover,
-.landing-page .feature-card:hover,
-.landing-page .audience-card:hover,
-.landing-page .photo-card:hover,
-.landing-page .tree-node:hover,
-.app-page .metric:hover,
-.app-page .formula-band div:hover,
-.app-page .chart-panel:hover,
-.app-page .diagnostics-panel:hover,
-.app-page .calibration-values:hover,
-.app-page .calibration-quality-panel:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 42px rgba(32, 20, 54, 0.11);
-}
-
-.landing-page .photo-card:hover img,
-.landing-page .setup-photo-frame:hover img {
-  transform: scale(1.025);
+.app-page .workflow-step {
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .app-page .workflow-step:hover,
 .app-page .workflow-step:focus-visible {
   border-color: var(--brand);
-  background: var(--brand-softer);
   color: var(--brand-dark);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .app-page .workflow-step.is-active:hover,
@@ -2457,17 +2392,17 @@ th {
   color: #ffffff;
 }
 
-.landing-page .btn:focus-visible,
-.landing-page .menu-button:focus-visible,
-.landing-page .nav-links a:focus-visible,
-.landing-page .language-toggle button:focus-visible,
-.app-page button:focus-visible,
-.app-page a:focus-visible,
-.app-page input:focus-visible,
-.app-page select:focus-visible,
-.app-page textarea:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.75);
+/* Focus: one ring for every interactive element (brand-dark is 10.8:1 on the page background). */
+:focus-visible {
+  outline: 3px solid var(--brand-dark);
   outline-offset: 3px;
+}
+
+/* On purple and ink surfaces the ring turns white so it keeps at least 3:1. */
+.cta-band :focus-visible,
+.site-footer :focus-visible,
+.app-footer :focus-visible {
+  outline-color: #ffffff;
 }
 
 .overlay:not(.hidden) {
@@ -2475,10 +2410,221 @@ th {
 }
 
 .overlay:not(.hidden) .modal {
-  animation: smartplants-soft-rise var(--motion-medium) var(--ease-out) both;
+  animation: smartplants-rise var(--motion-medium) var(--ease-out) both;
+}
+
+/* Reveal: the large landing sections rise 12px in 520ms (the baseline allows this for large pages). */
+.landing-page .hero-content > *,
+.landing-page .section-kicker,
+.landing-page .section-title,
+.landing-page .section-lead,
+.landing-page .steps,
+.landing-page .feature-grid,
+.landing-page .media-gallery,
+.landing-page .split,
+.landing-page .family-tree,
+.landing-page .audience-card,
+.landing-page .privacy-grid,
+.landing-page .cta-band {
+  animation: smartplants-soft-rise var(--motion-slow) var(--ease-out) both;
+}
+
+.landing-page .hero-content > :nth-child(2),
+.landing-page .feature-grid,
+.landing-page .media-gallery,
+.landing-page .privacy-grid {
+  animation-delay: 70ms;
+}
+
+.landing-page .hero-content > :nth-child(3),
+.landing-page .steps,
+.landing-page .split,
+.landing-page .family-tree,
+.landing-page .cta-band {
+  animation-delay: 120ms;
+}
+
+@keyframes smartplants-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Platform step change: loader (about 450ms), then an 8px / 260ms reveal (step-motion.js). */
+.app-page .workflow-section {
+  position: relative;
+}
+
+.step-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-radius: inherit;
+  background: var(--surface, #ffffff);
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+
+.step-loader[hidden] {
+  display: none;
+}
+
+.step-loader.is-leaving {
+  opacity: 0;
+}
+
+.step-loader__line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.step-loader__dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.step-loader__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: smartplants-dot-pulse 900ms var(--ease-standard) infinite;
+}
+
+.step-loader__dots i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.step-loader__dots i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.step-skeleton {
+  position: relative;
+  overflow: hidden;
+  height: 5.5rem;
+  border-radius: 12px;
+  background: var(--brand-softer, #f7f3ff);
+}
+
+.step-skeleton--title {
+  width: min(22rem, 60%);
+  height: 1.6rem;
+}
+
+.step-skeleton--short {
+  height: 3.5rem;
+}
+
+.step-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.86), transparent);
+  content: "";
+  animation: smartplants-shimmer 1200ms var(--ease-standard) infinite;
+}
+
+.workflow-section.is-revealing > :not(.step-loader) {
+  animation: smartplants-rise var(--motion-medium) var(--ease-out) both;
+}
+
+/* Sliding indicator behind the active workflow step (step-motion.js adds .has-indicator). */
+.app-page .workflow-nav.has-indicator {
+  position: relative;
+}
+
+.app-page .workflow-nav.has-indicator .workflow-step {
+  position: relative;
+  z-index: 1;
+}
+
+.app-page .workflow-nav.has-indicator .workflow-step.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.workflow-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px #ece6fa;
+  pointer-events: none;
+  transition: transform var(--motion-medium) var(--ease-standard), opacity var(--motion-medium) var(--ease-standard);
+}
+
+.workflow-indicator.is-measuring {
+  transition: none;
+}
+
+.sp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes smartplants-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.6);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes smartplants-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes smartplants-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion: same timing and order, fades instead of movement. */
+@media (prefers-reduced-motion: reduce) {
   .landing-page .hero-content > *,
   .landing-page .section-kicker,
   .landing-page .section-title,
@@ -2491,39 +2637,45 @@ th {
   .landing-page .audience-card,
   .landing-page .privacy-grid,
   .landing-page .cta-band,
-  .app-page.workflow-ready .workflow-section.is-active-step {
-    animation: smartplants-soft-rise var(--motion-slow) var(--ease-out) both;
+  .overlay:not(.hidden) .modal,
+  .workflow-section.is-revealing > :not(.step-loader) {
+    animation-name: smartplants-fade-in;
   }
 
-  .landing-page .hero-content > :nth-child(2),
-  .landing-page .feature-grid,
-  .landing-page .media-gallery,
-  .landing-page .privacy-grid,
-  .app-page.workflow-ready .workflow-section.is-active-step {
-    animation-delay: 70ms;
+  .step-loader__dots i,
+  .step-skeleton::after {
+    animation-name: smartplants-pulse;
   }
 
-  .landing-page .hero-content > :nth-child(3),
-  .landing-page .steps,
-  .landing-page .split,
-  .landing-page .family-tree,
-  .landing-page .cta-band {
-    animation-delay: 120ms;
+  .step-skeleton::after {
+    background: rgba(255, 255, 255, 0.25);
   }
 
-  .app-page.workflow-ready .workflow-section.is-active-step {
-    animation-duration: var(--motion-medium);
+  a:hover,
+  a:focus-visible,
+  button:hover,
+  button:focus-visible,
+  .btn:hover,
+  .menu-button:hover,
+  .tree-node:hover,
+  .tree-node:focus-visible,
+  .workflow-step:hover,
+  .workflow-step:focus-visible {
+    transform: none !important;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  .jargon-help-button::after {
+    transform: none;
+  }
+
+  .menu-button-icon,
+  .menu-button-icon::before,
+  .menu-button-icon::after {
+    transition: opacity var(--motion-fast) var(--ease-standard);
+  }
+
+  .workflow-indicator {
+    transition: opacity var(--motion-medium) var(--ease-standard);
   }
 }
 

@@ -1671,8 +1671,19 @@ window.addEventListener("DOMContentLoaded", () => {
     }, 0);
 
     if (options.scroll !== false) {
-      document.querySelector(".app-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+      const motion = window.SmartPlantsStepMotion;
+      document.querySelector(".app-shell").scrollIntoView({
+        behavior: motion ? motion.scrollBehavior() : "auto",
+        block: "start",
+      });
       activeSection.focus({ preventScroll: true });
+      if (motion) {
+        const stepLink = document.querySelector(".workflow-step.is-active");
+        motion.play(
+          activeSection,
+          `Stap ${nextIndex + 1} van ${els.workflowSections.length} klaarzetten${stepLink ? `: ${stepLink.textContent.trim().replace(/^\d+\.\s*/, "")}` : ""}`
+        );
+      }
     }
   }
 
@@ -1699,6 +1710,9 @@ window.addEventListener("DOMContentLoaded", () => {
     els.workflowLinks.forEach((link) => {
       link.classList.toggle("is-active", link.dataset.stepLink === id);
     });
+    if (window.SmartPlantsStepMotion) {
+      window.SmartPlantsStepMotion.indicate(document.querySelector(".workflow-nav"));
+    }
   }
 
   function openOverlay(overlay) {

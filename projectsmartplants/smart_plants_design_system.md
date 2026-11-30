@@ -87,7 +87,7 @@ Use CSS variables rather than inserting colours ad hoc. The effective Smart Plan
 | `--brand` | `#5200FF` | Main actions, active states, links, brand mark |
 | `--brand-dark` | `#3700B3` | Pressed state, dark brand text, stronger contrast |
 | `--brand-soft` / `--brand-softer` | `#F7F3FF` | Selected surfaces, quiet purple panels |
-| `--accent` | `#3DFFD0` | Small mint highlight and focus accent, never a page background |
+| `--accent` | `#3DFFD0` | Small mint highlight (for example the launch drop), never a page background and never a focus ring on white |
 | `--ink` | `#160033` | Brand ink, strong headings and footer text |
 | `--text` | `#1D1930` | Standard platform body text |
 | `--muted` | `#625B70` | Supporting copy and quiet labels |
@@ -108,7 +108,7 @@ Do not create a one-colour purple page. Purple identifies the project; warm whit
 
 - Page sections are unframed bands or constrained layouts, not floating cards.
 - Use cards for repeated content, tools, dialogs and individual score criteria.
-- Card and modal radius: `8px` maximum.
+- Component radius: `10px` to `16px` (cards and controls `12px`, large panels `16px`). Pills (`999px`) only for buttons, status tags, workflow steps and the language toggle.
 - Main shadow: `0 12px 34px rgba(15, 23, 42, 0.08)`.
 - Softer landing shadow: `0 18px 55px rgba(32, 20, 54, 0.10)`.
 - Borders use `--line`; avoid heavy grey boxes.
@@ -120,7 +120,7 @@ Do not create a one-colour purple page. Purple identifies the project; warm whit
 - Secondary action: white surface with purple border/text.
 - Destructive action: danger colour and explicit wording.
 - Use icons for compact utility controls when a familiar icon exists; keep text on clear commands such as "Start meting" or "Vergroot grafiek".
-- Every control has a visible keyboard focus state. Focus uses a high-contrast purple/mint treatment.
+- Every control has a visible keyboard focus state: a `3px` `--brand-dark` outline with a `3px` offset (10.8:1 on the page background). On ink or purple surfaces (footer, CTA band) the ring is white. Never `outline: none`.
 - Buttons and their labels must not resize a panel when their state changes.
 - Avoid pill-shaped content cards. Pills are acceptable for short status tags and the language toggle only.
 
@@ -163,26 +163,25 @@ Use these shared tokens:
 
 | Pattern | Behaviour | Use |
 | --- | --- | --- |
-| `smartplants-soft-rise` | fade in and rise by 12px | entering a section, active workflow panel or modal |
-| `smartplants-fade-in` | small opacity transition | overlay and background state |
-| Card hover | `translateY(-3px)` and a slightly stronger shadow | landing cards and interactive panels |
-| Step hover | `translateY(-2px)` | workflow navigation |
-| Control transition | colour, border, shadow and transform over about 160ms | buttons and inputs |
+| Launch | pot with sensor assembles (pot, soil, sensor, sprout, mint drop), title only; once per tab session | `launch.css`, `launch.js` |
+| `smartplants-soft-rise` | fade in and rise by 12px in 520ms | large landing sections on load |
+| `smartplants-rise` | fade in and rise by 8px in 260ms | modals, revealed workflow step |
+| `smartplants-fade-in` | small opacity transition | overlays |
+| Step loader | three pulsing dots, shimmer placeholders, about 450ms, `aria-busy`, announced status | platform step change (`step-motion.js`) |
+| Sliding indicator | purple pill slides to the active workflow step in 260ms | platform workflow navigation |
+| Hover | `translateY(-1px)` on interactive elements only; no lift on content cards or panels | buttons, links, workflow steps |
+| Control transition | transform only, `--motion-fast` | buttons and links |
 
 Movement explains a change of context. It must never compete with reading a table, entering data or inspecting a graph. No looping decorative motion, gradient orbs, bouncing imagery or surprise layout shifts.
 
-Always include:
+Animate only `transform` and `opacity`. Never delay data, saving, focus or input: the step loader covers content that is already rendered.
 
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+Reduced motion keeps the same timing and order but replaces movement with fades. Do not use a blanket `0.01ms` kill switch. In `prefers-reduced-motion: reduce`:
+
+- reveals and the launch use a fade keyframe with the same duration and delay;
+- loader dots and shimmer pulse in opacity only;
+- hover and focus lifts are removed;
+- smooth scrolling is off (CSS `scroll-behavior` only under `no-preference`; scripts use `SmartPlantsStepMotion.scrollBehavior()`).
 
 ## Accessibility and quality gate
 

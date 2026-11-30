@@ -1,0 +1,135 @@
+/*
+  Project Smart Plants — launch mark
+  Copyright (c) 2026 Robbe Wulgaert
+
+  Pot with soil-moisture sensor: pot slides up, soil grows, sensor slides in,
+  sprout grows, a mint water drop pops in last. Title only, no caption. Shown once per tab session.
+  Colours come from the page's token layer (style.css or evaluatie.html).
+*/
+
+/* Until launch.js mounts the panel, the page stays hidden on a brand background
+   (no flash of content). The failsafe reveals the page if the script never runs. */
+html.sp-launch-pending {
+  background: var(--brand, #5200FF);
+}
+
+html.sp-launch-pending body {
+  visibility: hidden;
+  animation: sp-launch-failsafe 1ms 2600ms forwards;
+}
+
+@keyframes sp-launch-failsafe {
+  to { visibility: visible; }
+}
+
+.sp-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  visibility: visible;
+  color: #ffffff;
+  background:
+    radial-gradient(ellipse at 50% 33%, rgba(61, 255, 208, 0.16), transparent 64%),
+    var(--brand, #5200FF);
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
+  transition: opacity 240ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.sp-launch.is-leaving {
+  opacity: 0;
+}
+
+.sp-launch__content {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  max-width: 32rem;
+  text-align: center;
+}
+
+.sp-launch__mark {
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 0.75rem;
+}
+
+.sp-launch__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sp-launch__mark g {
+  transform-box: fill-box;
+  animation: var(--sp-name) var(--sp-dur) var(--sp-delay) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.sp-launch__pot    { --sp-name: sp-launch-slide-up;   --sp-dur: 400ms; --sp-delay: 120ms; transform-origin: 50% 100%; }
+.sp-launch__soil   { --sp-name: sp-launch-grow-x;     --sp-dur: 380ms; --sp-delay: 250ms; transform-origin: 50% 50%; }
+.sp-launch__sensor { --sp-name: sp-launch-slide-down; --sp-dur: 400ms; --sp-delay: 380ms; transform-origin: 50% 0%; }
+.sp-launch__sprout { --sp-name: sp-launch-grow-up;    --sp-dur: 420ms; --sp-delay: 510ms; transform-origin: 50% 100%; }
+.sp-launch__drop   { --sp-name: sp-launch-pop;        --sp-dur: 420ms; --sp-delay: 640ms; transform-origin: 50% 60%; }
+
+.sp-launch__title {
+  margin: 0;
+  animation: sp-launch-rise 520ms 340ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  font-size: clamp(1.85rem, 6vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+@keyframes sp-launch-slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp-launch-slide-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp-launch-grow-x {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes sp-launch-grow-up {
+  0% { opacity: 0; transform: scale(0.2); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sp-launch-pop {
+  0% { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sp-launch-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp-launch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion: same timing and order, fades only. The !important rules keep
+   the timing even when a page has a global reduced-motion override. */
+@media (prefers-reduced-motion: reduce) {
+  .sp-launch__mark g,
+  .sp-launch__title {
+    animation-name: sp-launch-fade !important;
+    animation-duration: var(--sp-dur, 520ms) !important;
+  }
+
+  .sp-launch {
+    transition-duration: 240ms !important;
+  }
+}
