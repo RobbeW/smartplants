@@ -16,7 +16,10 @@
   <meta name="copyright" content="Copyright (c) 2026 Robbe Wulgaert" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261130b" />
+  <link rel="stylesheet" href="launch.css?v=3" />
+  <script>try{if(document.visibilityState==="visible"&&!sessionStorage.getItem("smartplants:launch-seen"))document.documentElement.classList.add("sp-launch-pending")}catch(e){}</script>
+  <script src="launch.js?v=3" defer data-title="Smart Plants Light"></script>
 
   <style>
     /* Alleen aanvullingen voor de light-versie.
@@ -750,7 +753,7 @@
       display: grid;
       gap: 0.08rem;
       border: 1px solid var(--light-line);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 0.65rem;
       background: #fbfaff;
     }
@@ -777,11 +780,11 @@
       justify-items: center;
       gap: 0.4rem;
       border: 1px solid var(--light-line);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 0.55rem 0.35rem;
       background: #fff;
       opacity: 0.58;
-      transition: opacity 120ms ease, border-color 120ms ease, background 120ms ease;
+      transition: opacity var(--motion-fast) var(--ease-standard);
     }
 
     .state-face.is-active {
@@ -1441,6 +1444,7 @@
     <p>Auteur: Robbe Wulgaert - AI in de Klas - robbewulgaert.be - (c) 2026 Robbe Wulgaert. Alle rechten voorbehouden.</p>
   </footer>
 
+  <script src="step-motion.js?v=1"></script>
   <script>
     class LineBreakTransformer {
       constructor() {
@@ -2351,15 +2355,25 @@ els.btnHelp.addEventListener("click", () => els.overlayHelp.classList.remove("hi
           link.classList.toggle("is-active", link.dataset.stepLink === activeSection.id);
         });
 
+        const motion = window.SmartPlantsStepMotion;
+        if (motion) motion.indicate(document.querySelector(".workflow-nav"));
+
         updateStepNavigation();
         updateIpoHighlight(activeSection.id);
 
         if (options.scroll !== false) {
           document.querySelector(".app-shell").scrollIntoView({
-            behavior: "smooth",
+            behavior: motion ? motion.scrollBehavior() : "auto",
             block: "start",
           });
           activeSection.focus({ preventScroll: true });
+          if (motion) {
+            const stepLink = document.querySelector(".workflow-step.is-active");
+            motion.play(
+              activeSection,
+              `Stap ${nextIndex + 1} van ${els.workflowSections.length} klaarzetten${stepLink ? `: ${stepLink.textContent.trim().replace(/^\d+\.\s*/, "")}` : ""}`
+            );
+          }
         }
       }
 
